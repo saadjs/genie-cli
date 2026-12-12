@@ -1,6 +1,6 @@
 # genie
 
-Go CLI that turns plain English into a shell command by shelling out to the `claude` or `codex` CLI.
+Go CLI that turns plain English into a shell command by shelling out to a configured provider CLI.
 
 ## Commands
 
@@ -20,6 +20,5 @@ Go CLI that turns plain English into a shell command by shelling out to the `cla
 
 - Output contract: stdout carries only results; everything else goes to stderr. Non-terminal streams get plain text with no ANSI codes, and the clipboard is only touched when stdout is a terminal. Agents and pipes depend on this, and `cmd/genie` tests enforce it.
 - Never block on non-terminal stdin for confirmation; `-r` without a TTY errors and points to `-y`.
-- Provider speed flags are deliberate (see comments in `claude.go`, `codex.go`). Don't use `claude --bare`: it ignores OAuth logins. Benchmark against real CLIs before and after changing them.
-- Check `claude --help` / `codex exec --help` before adding flags; both CLIs change often.
+- Check each provider’s help output before adding flags. Preserve OAuth login support and benchmark speed changes against the real CLIs.
 - Tests that hit `history` must set `HOME` to a temp dir so they never write to the real `~/.genie_history`.
